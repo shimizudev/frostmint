@@ -1,0 +1,23 @@
+[package]
+name = "frostmint"
+version = "0.1.0"
+edition = "2024"
+authors = ["shimizudev"]
+description = "Algorithmic reverb plugin with a mint-fresh sound"
+repository = "https://github.com/shimizudev/frostmint"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+dasp = { version = "0.11", features = ["signal", "interpolate"] }
+egui = "0.28"
+open = "5.3.2"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+opt-level = 3
